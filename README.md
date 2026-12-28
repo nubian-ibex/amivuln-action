@@ -12,16 +12,16 @@ permissions:
   attestations: read
 
 steps:
-  - uses: nubian-ibex/amivuln-action@<full-commit-sha> # v0.1.0
+  - uses: nubian-ibex/amivuln-action@<full-commit-sha> # v0.2.0
     with:
       args: --all --fail-on high
 ```
 
-Pin the action to a full commit SHA. The `version` input selects the amivuln release; the default is the one this action release was tested with.
+Pin the action to a full commit SHA. By default it runs the latest amivuln release, so a pinned action does not keep running an old scanner; the command, its JSON and its exit codes are stable within 1.x. Set `version` to hold one release.
 
 ## Inputs
 
-- `version`: amivuln release without the leading `v`. Default: `0.0.9`.
+- `version`: amivuln release without the leading `v`, or `latest`. Default: `latest`.
 - `args`: arguments for amivuln, split on whitespace. Default: `--all --fail-on high`.
 - `github-token`: token used to download the release and verify the attestation. Default: `github.token`.
 
